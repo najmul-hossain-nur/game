@@ -1,0 +1,13 @@
+{
+  "testuser": {
+    "password": "password12334578",
+    "name": "12",
+    "balance": 0,
+    "bonus_balance": 0,
+    "created_at": "2026-05-07T22:24:56.752567",
+    "total_won": 0,
+    "check_in_streak": 0,
+    "referrals": 0,
+    "status": "active"
+  }
+}

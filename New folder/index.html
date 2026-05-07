@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<meta name="theme-color" content="#1E002F"/>
+<title>CV666 | অ্যাক্টিভিটি</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#1E002F;
+  --gold:#FFD700;
+  --gold2:#FFA500;
+  --purple:#A855F7;
+  --pink:#EC4899;
+  --cyan:#22D3EE;
+  --green:#22C55E;
+  --red:#EF4444;
+  --text:#F3E8FF;
+  --muted:#B39CC8;
+}
+html,body{height:100%;background:var(--bg);overflow-x:hidden}
+body{font-family:'Noto Sans Bengali',sans-serif;color:var(--text);position:relative;min-height:100vh;overflow-y:auto;padding:0 20px;padding-bottom:100px}
+
+@keyframes slideIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.2);opacity:0.8}}
+@keyframes glow{0%,100%{box-shadow:0 0 8px rgba(255,215,0,0.4)}50%{box-shadow:0 0 20px rgba(255,215,0,0.8)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+.topbar{position:sticky;top:0;z-index:100;background:linear-gradient(180deg,#1E002F 90%,rgba(30,0,47,0.95));padding:16px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(168,85,247,0.2);backdrop-filter:blur(10px)}
+.balance-display{text-align:center;font-weight:700}
+.balance-display-label{font-size:11px;color:var(--muted)}
+.balance-display-amount{font-size:18px;color:var(--gold);font-family:'Rajdhani',sans-serif}
+.back-btn{width:40px;height:40px;border-radius:50%;background:rgba(168,85,247,0.15);border:1.5px solid rgba(168,85,247,0.3);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s}
+.back-btn:hover{background:rgba(168,85,247,0.25)}
+.back-btn svg{width:20px;height:20px;stroke:var(--purple);fill:none;stroke-width:2.5;stroke-linecap:round}
+.notif-btn{width:40px;height:40px;border-radius:50%;background:rgba(168,85,247,0.15);border:1.5px solid rgba(168,85,247,0.3);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.notif-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid var(--bg);animation:pulse 2s ease-in-out infinite}
+
+.tabs-wrap{padding:16px 0;display:flex;gap:12px;overflow-x:auto;justify-content:center;flex-wrap:wrap}
+.tab{flex-shrink:0;padding:10px 20px;border-radius:22px;font-size:14px;font-weight:600;cursor:pointer;background:rgba(168,85,247,0.12);border:1.5px solid rgba(168,85,247,0.25);color:var(--muted);transition:all .3s;white-space:nowrap}
+.tab.active{background:linear-gradient(135deg,#7C3AED,#A855F7);border-color:transparent;color:#fff;box-shadow:0 8px 24px rgba(168,85,247,0.6)}
+
+.banner-wrap{padding:0 0 24px;display:flex;justify-content:center}
+.banner{border-radius:20px;background:linear-gradient(135deg,#3B0060,#9D00CC);padding:32px 40px;min-height:160px;max-width:900px;width:100%;border:1.5px solid rgba(255,215,0,0.25);box-shadow:0 12px 40px rgba(168,85,247,0.3);animation:slideIn 0.5s ease-out}
+.banner-badge{display:inline-block;background:var(--gold);color:#1E002F;font-size:12px;font-weight:800;padding:6px 14px;border-radius:14px;margin-bottom:14px}
+.banner h2{font-family:'Rajdhani',sans-serif;font-size:32px;font-weight:800;color:#fff;line-height:1.3;margin-bottom:12px}
+.banner p{font-size:14px;color:rgba(255,255,255,0.9);margin-bottom:18px}
+.banner-btn{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1E002F;font-weight:700;font-size:13px;padding:11px 24px;border-radius:22px;cursor:pointer;border:none;box-shadow:0 4px 15px rgba(255,215,0,0.4);transition:all .3s;font-family:'Noto Sans Bengali',sans-serif}
+.banner-btn:hover{transform:translateY(-2px)}
+
+.section-hd{display:flex;align-items:center;justify-content:space-between;padding:16px 0;max-width:900px;margin:0 auto;width:100%}
+.section-hd h3{font-size:18px;font-weight:800;color:var(--text)}
+.section-hd h3 span{color:var(--gold)}
+
+.cards-list{padding:0;display:flex;flex-direction:column;gap:18px;max-width:900px;margin:0 auto;animation:slideIn 0.6s ease-out}
+.card{border-radius:18px;background:linear-gradient(135deg,#2D0045,#380055);border:1.5px solid rgba(168,85,247,0.25);padding:24px;display:flex;gap:20px;align-items:flex-start;cursor:pointer;transition:all .35s;box-shadow:0 8px 28px rgba(0,0,0,0.3);width:100%}
+.card:hover{border-color:rgba(168,85,247,0.7);transform:translateY(-4px);animation:glow 2s infinite}
+.card-icon-wrap{width:70px;height:70px;border-radius:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 8px 24px rgba(0,0,0,0.4)}
+.icon-gold{background:linear-gradient(135deg,#7C4E04,#CA8A04)}
+.icon-purple{background:linear-gradient(135deg,#5B21B6,#9333EA)}
+.icon-cyan{background:linear-gradient(135deg,#0C4A6E,#0E7490)}
+.icon-pink{background:linear-gradient(135deg,#9D174D,#EC4899)}
+.icon-green{background:linear-gradient(135deg,#15803D,#22C55E)}
+.icon-red{background:linear-gradient(135deg,#B91C1C,#EF4444)}
+.card-body{flex:1;min-width:0}
+.card-title{font-size:17px;font-weight:700;color:var(--text);margin-bottom:8px}
+.card-desc{font-size:14px;color:rgba(179,156,200,0.95);line-height:1.7;margin-bottom:12px}
+.card-meta{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;padding:4px 10px;border-radius:10px;background:rgba(255,215,0,0.15);color:var(--gold);border:1px solid rgba(255,215,0,0.4)}
+
+.checkin-section{padding:20px 0;max-width:900px;margin:0 auto}
+.checkin-box{background:linear-gradient(135deg,#2D0045,#380055);border:1.5px solid rgba(168,85,247,0.25);border-radius:18px;padding:28px;box-shadow:0 8px 28px rgba(0,0,0,0.3)}
+.checkin-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:14px}
+.day-item{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 6px;border-radius:12px;cursor:pointer;background:rgba(255,255,255,0.04);transition:all .2s}
+.day-item.done{background:linear-gradient(135deg,rgba(168,85,247,0.25),rgba(236,72,153,0.25));border:1.5px solid rgba(168,85,247,0.4)}
+.day-item.today{background:linear-gradient(135deg,#7C3AED,#A855F7);box-shadow:0 6px 16px rgba(168,85,247,0.5);transform:scale(1.08);animation:bounce 1s infinite}
+.day-num{font-size:9px;color:var(--muted);font-weight:700}
+.day-item.today .day-num,.day-item.today .day-coin{color:#fff}
+.day-coin{font-size:16px}
+.checkin-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.checkin-streak{font-size:12px;color:var(--muted)}
+.checkin-streak span{color:var(--gold);font-weight:700}
+.checkin-btn{background:linear-gradient(135deg,#7C3AED,#A855F7);color:#fff;font-size:13px;font-weight:700;padding:10px 24px;border-radius:22px;border:none;cursor:pointer;font-family:'Noto Sans Bengali',sans-serif;box-shadow:0 4px 15px rgba(168,85,247,0.45);transition:all .3s}
+.checkin-btn:hover{transform:translateY(-2px)}
+
+.vip-strip{margin:20px auto;border-radius:18px;background:linear-gradient(135deg,#78350F,#CA8A04);padding:24px 28px;display:flex;align-items:center;gap:16px;border:1.5px solid rgba(255,215,0,0.5);max-width:900px;animation:glow 2s infinite}
+.vip-icon{font-size:36px;flex-shrink:0}
+.vip-info{flex:1}
+.vip-title{font-family:'Rajdhani',sans-serif;font-size:19px;font-weight:800;color:#fff}
+.vip-sub{font-size:13px;color:rgba(255,255,255,0.85)}
+.vip-btn{background:rgba(255,255,255,0.25);border:1.5px solid rgba(255,255,255,0.5);color:#fff;font-size:12px;font-weight:700;padding:9px 16px;border-radius:14px;cursor:pointer;white-space:nowrap;font-family:'Noto Sans Bengali',sans-serif;transition:all .3s}
+.vip-btn:hover{background:rgba(255,255,255,0.35)}
+
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(0deg,#1E002F 50%,transparent);padding:16px 0 28px;z-index:98}
+.nav-inner{display:flex;justify-content:space-around;align-items:center;background:rgba(42,0,64,0.97);border:1.5px solid rgba(168,85,247,0.35);border-radius:28px;margin:0 20px;padding:14px 10px;max-width:900px;margin-left:auto;margin-right:auto}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;padding:8px 12px;flex:1;border-radius:12px;transition:all .25s}
+.nav-item:hover{background:rgba(168,85,247,0.1)}
+.nav-icon{width:24px;height:24px;position:relative}
+.nav-icon svg{width:24px;height:24px;fill:none;stroke:rgba(179,156,200,0.7);stroke-width:2;stroke-linecap:round}
+.nav-item.active .nav-icon svg{stroke:var(--purple);stroke-width:2.2}
+.nav-label{font-size:11px;color:rgba(179,156,200,0.75);font-weight:500}
+.nav-item.active .nav-label{color:var(--purple);font-weight:700}
+
+.spacer{height:24px}
+.page.hidden{display:none}
+.content{position:relative;z-index:1;width:100%;max-width:1000px;margin:0 auto}
+.deposit-box{border-radius:16px;background:rgba(45,0,69,0.5);border:1px solid rgba(168,85,247,0.3);padding:20px}
+.payment-method{border-radius:14px;background:rgba(168,85,247,0.12);border:1.5px solid rgba(168,85,247,0.3);padding:16px;text-align:center;transition:all .3s;cursor:pointer}
+.payment-method:hover{background:rgba(168,85,247,0.2)}
+.profile-card{border-radius:16px;background:rgba(45,0,69,0.5);border:1px solid rgba(168,85,247,0.3);padding:20px}
+.stat-box{background:rgba(168,85,247,0.15);border:1.5px solid rgba(168,85,247,0.3);border-radius:12px;padding:16px;text-align:center;animation:slideIn 0.5s ease-out}
+
+/* লগইন/সাইনআপ */
+.auth-container{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;padding:20px;background:linear-gradient(135deg,#1E002F,#3B0060)}
+.auth-box{background:rgba(45,0,69,0.8);border:1.5px solid rgba(168,85,247,0.3);border-radius:20px;padding:40px;max-width:400px;width:100%;animation:slideIn 0.6s ease-out}
+.auth-title{font-family:'Rajdhani',sans-serif;font-size:28px;font-weight:800;color:var(--gold);text-align:center;margin-bottom:30px}
+.auth-input{width:100%;padding:12px 16px;background:rgba(168,85,247,0.1);border:1.5px solid rgba(168,85,247,0.3);border-radius:12px;color:var(--text);margin-bottom:12px;font-family:'Noto Sans Bengali',sans-serif;font-size:14px;transition:all .3s}
+.auth-input:focus{outline:none;background:rgba(168,85,247,0.2);border-color:rgba(168,85,247,0.6)}
+.auth-btn{width:100%;padding:13px;background:linear-gradient(135deg,#7C3AED,#A855F7);color:#fff;font-weight:700;font-size:14px;border:none;border-radius:12px;cursor:pointer;font-family:'Noto Sans Bengali',sans-serif;margin-bottom:12px;transition:all .3s}
+.auth-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(168,85,247,0.6)}
+.auth-toggle{text-align:center;font-size:13px;color:var(--muted)}
+.auth-toggle a{color:var(--purple);cursor:pointer;font-weight:700;text-decoration:none}
+.auth-error{background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.4);color:#FCA5A5;padding:12px;border-radius:10px;margin-bottom:16px;font-size:13px;animation:slideIn 0.3s ease-out}
+</style>
+</head>
+<body>
+
+<!-- লগইন পেজ -->
+<div id="auth-page" class="auth-container">
+  <div class="auth-box">
+    <div class="auth-title" id="auth-title">লগইন করুন</div>
+    <div id="auth-error" class="auth-error" style="display:none"></div>
+    <input type="text" id="username-input" class="auth-input" placeholder="ইউজারনেম" />
+    <input type="password" id="password-input" class="auth-input" placeholder="পাসওয়ার্ড" />
+    <input type="text" id="name-input" class="auth-input" placeholder="নাম" style="display:none" />
+    <button id="auth-btn" class="auth-btn" onclick="handleAuthSubmit()">লগইন করুন</button>
+    <div class="auth-toggle">
+      নতুন সদস্য? <a onclick="toggleAuthMode()">এখানে সাইন আপ করুন</a>
+    </div>
+    <div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(168,85,247,0.2);text-align:center">
+      <button style="background:none;border:none;color:var(--purple);cursor:pointer;font-weight:700;font-family:'Noto Sans Bengali',sans-serif;font-size:13px" onclick="goBackToGuest()">← গেস্ট মোডে ফিরে যান</button>
+    </div>
+  </div>
+</div>
+
+<!-- মেইন কন্টেন্ট -->
+<div id="main-content" class="content" style="display:none">
+
+<!-- HOME PAGE -->
+<div id="home-page" class="page">
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div style="width:40px"></div>
+    <div class="balance-display">
+      <div class="balance-display-label">আপনার ব্যালেন্স</div>
+      <div class="balance-display-amount" id="top-balance">০ ৳</div>
+    </div>
+    <div class="notif-btn" onclick="goToPage('profile')">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs-wrap">
+    <div class="tab active" onclick="filterOffers('all')">সব</div>
+    <div class="tab" onclick="filterOffers('bonus')">বোনাস</div>
+    <div class="tab" onclick="filterOffers('tournament')">টুর্নামেন্ট</div>
+    <div class="tab" onclick="filterOffers('cashback')">ক্যাশব্যাক</div>
+    <div class="tab" onclick="filterOffers('referral')">রেফারেল</div>
+    <div class="tab" onclick="filterOffers('vip')">ভিআইপি</div>
+  </div>
+
+  <!-- HERO BANNER -->
+  <div class="banner-wrap">
+    <div class="banner">
+      <div class="banner-badge">🔥 সীমিত অফার</div>
+      <h2>স্বাগত বোনাস<br/>২০০% পর্যন্ত</h2>
+      <p>প্রথম ডিপোজিটে সর্বোচ্চ ৳৫,০০০ বোনাস পান</p>
+      <button class="banner-btn" onclick="goToPage('deposit')">এখনই দাবি করুন →</button>
+    </div>
+  </div>
+
+  <!-- DAILY CHECK-IN -->
+  <div class="checkin-section">
+    <div class="checkin-box">
+      <div class="section-hd" style="padding:0">
+        <h3>📅 দৈনিক <span>চেক-ইন</span></h3>
+      </div>
+      <div class="checkin-grid">
+        <div class="day-item done"><div class="day-num">দিন ১</div><div class="day-coin">🪙</div></div>
+        <div class="day-item done"><div class="day-num">দিন ২</div><div class="day-coin">💎</div></div>
+        <div class="day-item done"><div class="day-num">দিন ৩</div><div class="day-coin">🎁</div></div>
+        <div class="day-item today"><div class="day-num">দিন ৪</div><div class="day-coin">⭐</div></div>
+        <div class="day-item"><div class="day-num">দিন ৫</div><div class="day-coin">💰</div></div>
+        <div class="day-item"><div class="day-num">দিন ৬</div><div class="day-coin">🏆</div></div>
+        <div class="day-item"><div class="day-num">দিন ৭</div><div class="day-coin">👑</div></div>
+      </div>
+      <div class="checkin-foot">
+        <div class="checkin-streak">ধারাবাহিক: <span id="streak-count">৩ দিন</span> 🔥</div>
+        <button class="checkin-btn" onclick="alert('👤 গেস্ট মোডে আছেন - শুধু দেখতে পারেন')">চেক-ইন করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIP STRIP -->
+  <div class="vip-strip">
+    <div class="vip-icon">👑</div>
+    <div class="vip-info">
+      <div class="vip-title">ভিআইপি প্রোগ্রামে যোগ দিন</div>
+      <div class="vip-sub">এক্সক্লুসিভ সুবিধা ও বিশেষ বোনাস উপভোগ করুন</div>
+    </div>
+    <div class="vip-btn" onclick="goToPage('deposit')">আরও জানুন</div>
+  </div>
+
+  <!-- ACTIVITY CARDS -->
+  <div class="section-hd">
+    <h3>🎁 চলমান <span>অফার</span></h3>
+  </div>
+  <div class="cards-list" id="offers-list">
+    <!-- অফার কার্ড এখানে লোড হবে -->
+  </div>
+
+  <!-- GAMES SECTION -->
+  <div class="section-hd" style="margin-top:24px">
+    <h3>🎮 জনপ্রিয় <span>গেমস</span></h3>
+  </div>
+  <div class="cards-list" id="games-list">
+    <div class="card" onclick="alert('🎮 গেম শুরু হবে শীঘ্রই!')">
+      <div class="card-icon-wrap icon-gold">🎰</div>
+      <div class="card-body">
+        <div class="card-title">স্লট মেশিন</div>
+        <div class="card-desc">ঘুরান এবং জিতুন বড় পুরস্কার। প্রতিদিন নতুন সুযোগ।</div>
+        <div class="card-meta"><span class="tag">রোমাঞ্চকর</span></div>
+      </div>
+    </div>
+    <div class="card" onclick="alert('🎮 গেম শুরু হবে শীঘ্রই!')">
+      <div class="card-icon-wrap icon-purple">🃏</div>
+      <div class="card-body">
+        <div class="card-title">লুডো ক্লাশ</div>
+        <div class="card-desc">বন্ধুদের সাথে খেলুন এবং রিয়েল টাকা জিতুন।</div>
+        <div class="card-meta"><span class="tag">মজার</span></div>
+      </div>
+    </div>
+    <div class="card" onclick="alert('🎮 গেম শুরু হবে শীঘ্রই!')">
+      <div class="card-icon-wrap icon-cyan">🎯</div>
+      <div class="card-body">
+        <div class="card-title">ড্র্যাগন টাইগার</div>
+        <div class="card-desc">দ্রুত এবং উত্তেজনাপূর্ণ গেমপ্লে যা সাঁতার কাটে।</div>
+        <div class="card-meta"><span class="tag">দ্রুত</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<!-- DEPOSIT PAGE -->
+<div id="deposit-page" class="page hidden">
+  <div class="topbar">
+    <div class="back-btn" onclick="goToPage('home')">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </div>
+    <div class="balance-display">
+      <div class="balance-display-label">আপনার ব্যালেন্স</div>
+      <div class="balance-display-amount" id="deposit-balance">০ ৳</div>
+    </div>
+  </div>
+  <div style="padding:20px;max-width:900px;margin:0 auto">
+    <div class="deposit-box">
+      <h2 style="font-family:'Rajdhani',sans-serif;font-size:28px;color:var(--gold);margin-bottom:16px">টাকা জমা করুন</h2>
+      <p style="color:var(--muted);margin-bottom:24px;line-height:1.6">সুরক্ষিত পেমেন্ট গেটওয়ের মাধ্যমে তাৎক্ষণিক জমা করুন</p>
+      
+      <div style="display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:24px">
+        <div class="payment-method" onclick="goToPage('mobile')" style="cursor:pointer">
+          <div style="font-size:32px;margin-bottom:8px">📱</div>
+          <div style="font-weight:700;color:var(--text);margin-bottom:4px">মোবাইল মানি</div>
+          <div style="font-size:12px;color:var(--muted)">বিকাশ, নাগাদ - সবচেয়ে দ্রুত</div>
+        </div>
+      </div>
+      
+      <div style="background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.3);border-radius:14px;padding:16px;margin-bottom:24px">
+        <div style="font-size:12px;font-weight:600;color:var(--purple);margin-bottom:4px">🎁 বোনাস প্রস্তাব</div>
+        <div style="color:var(--text);line-height:1.6">প্রথম জমায় ২০০% পর্যন্ত বোনাস পান। সর্বোচ্চ ৳৫,০০০।</div>
+      </div>
+      
+      <button class="banner-btn" style="width:100%;padding:14px;font-size:16px;cursor:pointer;border:none;font-family:'Noto Sans Bengali',sans-serif" onclick="alert('📱 ডেমো মোড - আপনি গেস্ট হিসেবে ব্যবহার করছেন')">মোবাইল মানিতে যান</button>
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE MONEY PAGE -->
+<div id="mobile-page" class="page hidden">
+  <div class="topbar">
+    <div class="back-btn" onclick="goToPage('deposit')">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </div>
+    <div class="balance-display">
+      <div class="balance-display-label">আপনার ব্যালেন্স</div>
+      <div class="balance-display-amount" id="mobile-balance">০ ৳</div>
+    </div>
+  </div>
+  <div style="padding:20px;max-width:900px;margin:0 auto">
+    <div class="deposit-box">
+      <div style="background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.3);border-radius:12px;padding:16px;margin-bottom:24px">
+        <div style="font-weight:700;color:var(--text);margin-bottom:12px">📱 পেমেন্ট প্রাপক নম্বর</div>
+        <div style="background:rgba(45,0,69,0.5);border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer" onclick="copyToClipboard('01913XXXX666')">
+          <span style="font-family:monospace;color:var(--gold);font-weight:700">01913-XXXX-666</span>
+          <span style="color:var(--purple)">📋</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px">এই নম্বরে টাকা পাঠান</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px">
+        <div class="payment-method" onclick="selectProvider('bkash')" style="cursor:pointer" id="bkash-provider">
+          <div style="font-size:36px;margin-bottom:8px">📱</div>
+          <div style="font-weight:700">বিকাশ</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px">সহজ এবং দ্রুত</div>
+        </div>
+        <div class="payment-method" onclick="selectProvider('nagad')" style="cursor:pointer" id="nagad-provider">
+          <div style="font-size:36px;margin-bottom:8px">💬</div>
+          <div style="font-weight:700">নাগাদ</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px">তাৎক্ষণিক</div>
+        </div>
+      </div>
+
+      <input type="number" placeholder="পরিমাণ (টাকা)" id="mobile-amount" style="width:100%;padding:12px 16px;background:rgba(45,0,69,0.5);border:1px solid rgba(168,85,247,0.3);border-radius:12px;color:var(--text);margin-bottom:12px;font-family:'Noto Sans Bengali',sans-serif" />
+      <input type="tel" placeholder="আপনার নম্বর" id="user-phone" style="width:100%;padding:12px 16px;background:rgba(45,0,69,0.5);border:1px solid rgba(168,85,247,0.3);border-radius:12px;color:var(--text);margin-bottom:12px;font-family:'Noto Sans Bengali',sans-serif" />
+      
+      <button class="banner-btn" style="width:100%;padding:14px;cursor:pointer;border:none;font-family:'Noto Sans Bengali',sans-serif" onclick="handleDeposit()">পাঠান</button>
+      
+      <div id="tx-result" style="margin-top:16px;padding:14px;border-radius:12px;background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.3);color:var(--text);text-align:center;display:none;font-weight:600;animation:slideIn 0.5s ease-out">
+        <div style="margin-bottom:8px">✅ জমা সফল!</div>
+        <div style="font-size:12px;margin-bottom:8px">লেনদেন ID:</div>
+        <div style="color:var(--gold);font-family:monospace;font-size:14px;word-break:break-all" id="tx-id"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WALLET PAGE -->
+<div id="wallet-page" class="page hidden">
+  <div class="topbar">
+    <div class="back-btn" onclick="goToPage('home')">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </div>
+    <div class="balance-display">
+      <div class="balance-display-label">আপনার ব্যালেন্স</div>
+      <div class="balance-display-amount" id="wallet-balance">০ ৳</div>
+    </div>
+  </div>
+  <div style="padding:20px;max-width:900px;margin:0 auto">
+    <div class="profile-card">
+      <div style="background:linear-gradient(135deg,#7C3AED,#A855F7);border-radius:16px;padding:24px;margin-bottom:24px;text-align:center;animation:slideIn 0.5s ease-out">
+        <div style="font-size:14px;color:rgba(255,255,255,0.8);margin-bottom:8px">মোট ব্যালেন্স</div>
+        <div style="font-size:40px;font-weight:800;color:var(--gold);font-family:'Rajdhani',sans-serif" id="wallet-total">০ ৳</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.7);margin-top:8px" id="wallet-bonus">বোনাস: ০ ৳</div>
+      </div>
+      
+      <button class="banner-btn" style="width:100%;padding:12px;margin-bottom:12px;cursor:pointer;border:none;font-family:'Noto Sans Bengali',sans-serif" onclick="goToPage('deposit')">টাকা জমা করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE PAGE -->
+<div id="profile-page" class="page hidden">
+  <div class="topbar">
+    <div class="back-btn" onclick="goToPage('home')">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </div>
+    <div class="balance-display">
+      <div class="balance-display-label">আপনার ব্যালেন্স</div>
+      <div class="balance-display-amount" id="profile-balance">০ ৳</div>
+    </div>
+  </div>
+  <div style="padding:20px;max-width:900px;margin:0 auto">
+    <div class="profile-card">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;animation:slideIn 0.5s ease-out">
+        <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#7C3AED,#A855F7);display:flex;align-items:center;justify-content:center;font-size:28px">👤</div>
+        <div>
+          <div style="font-size:18px;font-weight:700;color:var(--text)" id="profile-name">ব্যবহারকারী</div>
+          <div style="font-size:12px;color:var(--muted)" id="profile-id">সদস্য ID: #CV666</div>
+        </div>
+      </div>
+      
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px">
+        <div class="stat-box">
+          <div style="font-size:20px;font-weight:700;color:var(--gold)" id="stat-balance">০ ৳</div>
+          <div style="font-size:12px;color:var(--muted)">ব্যালেন্স</div>
+        </div>
+        <div class="stat-box">
+          <div style="font-size:20px;font-weight:700;color:var(--cyan)" id="stat-tournaments">০</div>
+          <div style="font-size:12px;color:var(--muted)">টুর্নামেন্ট</div>
+        </div>
+      </div>
+      
+      <button class="banner-btn" style="width:100%;padding:12px;margin-bottom:12px;cursor:pointer;border:none;font-family:'Noto Sans Bengali',sans-serif" onclick="showLoginPage()">লগইন / সাইন আপ করুন</button>
+      <div style="text-align:center;font-size:12px;color:var(--muted);margin-top:12px">👤 এখন গেস্ট মোডে আছেন</div>
+      <div style="margin-top:12px;text-align:center;font-size:11px;color:rgba(179,156,200,0.6)">সব কিছু অটোমেটিক! 🤖</div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <div class="nav-inner">
+    <div class="nav-item active" onclick="goToPage('home')">
+      <div class="nav-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div class="nav-label">হোম</div>
+    </div>
+    <div class="nav-item" onclick="goToPage('deposit')">
+      <div class="nav-icon">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
+      <div class="nav-label">জমা করুন</div>
+    </div>
+    <div class="nav-item" onclick="goToPage('wallet')">
+      <div class="nav-icon">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
+      <div class="nav-label">ওয়ালেট</div>
+    </div>
+    <div class="nav-item" onclick="goToPage('profile')">
+      <div class="nav-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div class="nav-label">প্রোফাইল</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const API_URL = 'http://localhost:5000/api';
+let currentUser = { name: 'গেস্ট', balance: 0, bonus_balance: 0, check_in_streak: 0 };
+let currentPage = 'home';
+let authMode = 'login';
+let selectedProvider = '';
+
+// শুরুতে মেইন কন্টেন্ট দেখান
+window.addEventListener('load', () => {
+  document.getElementById('auth-page').style.display = 'none';
+  document.getElementById('main-content').style.display = 'block';
+  renderOffers();
+  updateBalanceDisplay();
+});
+
+// অফারের তথ্য
+const offersData = [
+  { id: 1, category: 'bonus', icon: '💰', title: 'প্রথম ডিপোজিট বোনাস', desc: 'প্রথম ডিপোজিটে ২০০% পর্যন্ত বোনাস পান। সর্বোচ্চ ৳৫,০০০।', tags: ['৳৫,०००'], iconClass: 'icon-gold' },
+  { id: 2, category: 'cashback', icon: '🎰', title: 'সাপ্তাহিক ক্যাশব্যাক', desc: 'প্রতি সপ্তাহে লোকসানের ১০% ফেরত পান।', tags: ['১०% ক্যাশব্যাক'], iconClass: 'icon-purple' },
+  { id: 3, category: 'tournament', icon: '🏆', title: 'সাপ্তাহিক টুর্নামেন্ট', desc: '৳१,००,००० পুরস্কার পুল। শীর্ষ १०० খেলোয়াড় পুরস्कार পাবেন।', tags: ['១লক్ష పుల'], iconClass: 'icon-cyan' },
+  { id: 4, category: 'referral', icon: '👥', title: 'বন্ধু রেফার করুন', desc: 'প্রতিটি সফল রেফারেলে ৳५०० বোনাস পান।', tags: ['့०० প্रति'], iconClass: 'icon-pink' },
+  { id: 5, category: 'bonus', icon: '💵', title: 'পুনরায় জমা বোনাস', desc: 'প্রতিদিन প্রথম জমায় ५०% পর্যন্ত রিলোড বোনাস।', tags: ['५०%'], iconClass: 'icon-green' },
+  { id: 6, category: 'vip', icon: '🎁', title: 'ভাগ্যবান স্পিন', desc: 'প্রতিদিन ३ বার ফ্রি স্পিন। সর্বোচ্চ ৳५०,०००।', tags: ['३ স्पिन'], iconClass: 'icon-red' }
+];
+
+// পেজ পরিবর্তন
+function goToPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+  document.getElementById(page + '-page').classList.remove('hidden');
+  
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if (page === 'home') document.querySelectorAll('.nav-item')[0].classList.add('active');
+  else if (page === 'deposit') document.querySelectorAll('.nav-item')[1].classList.add('active');
+  else if (page === 'wallet') document.querySelectorAll('.nav-item')[2].classList.add('active');
+  else if (page === 'profile') document.querySelectorAll('.nav-item')[3].classList.add('active');
+  
+  currentPage = page;
+  updateBalanceDisplay();
+}
+
+// অফার ফিল্টার করুন
+function filterOffers(category) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  renderOffers(category);
+}
+
+// অফার রেন্ডার করুন
+function renderOffers(category = 'all') {
+  const filtered = category === 'all' ? offersData : offersData.filter(o => o.category === category);
+  const html = filtered.map(offer => `
+    <div class="card" onclick="goToPage('deposit')">
+      <div class="card-icon-wrap ${offer.iconClass}">${offer.icon}</div>
+      <div class="card-body">
+        <div class="card-title">${offer.title}</div>
+        <div class="card-desc">${offer.desc}</div>
+        <div class="card-meta">
+          ${offer.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+  
+  document.getElementById('offers-list').innerHTML = html;
+}
+
+// ব্যালেন্স আপডেট করুন
+function updateBalanceDisplay() {
+  if (currentUser) {
+    const balance = currentUser.balance || 0;
+    document.getElementById('top-balance').textContent = balance + ' ৳';
+    document.getElementById('deposit-balance').textContent = balance + ' ৳';
+    document.getElementById('mobile-balance').textContent = balance + ' ৳';
+    document.getElementById('wallet-balance').textContent = balance + ' ৳';
+    document.getElementById('profile-balance').textContent = balance + ' ৳';
+    document.getElementById('stat-balance').textContent = balance + ' ৳';
+    document.getElementById('wallet-total').textContent = balance + ' ৳';
+    document.getElementById('wallet-bonus').textContent = 'বোনাস: ' + (currentUser.bonus_balance || 0) + ' ৳';
+  }
+}
+
+// চেক-ইন হ্যান্ডলার
+async function handleCheckin() {
+  try {
+    const response = await fetch(`${API_URL}/checkin`, { method: 'POST', credentials: 'include' });
+    const data = await response.json();
+    if (data.success) {
+      alert('✅ চেক-ইন সফল!');
+      currentUser.check_in_streak = data.streak;
+      updateBalanceDisplay();
+    }
+  } catch (error) {
+    alert('ত্রুটি: ' + error.message);
+  }
+}
+
+// জমা করার হ্যান্ডলার
+async function handleDeposit() {
+  const amount = parseInt(document.getElementById('mobile-amount').value);
+  const phone = document.getElementById('user-phone').value;
+  
+  if (!amount || amount <= 0 || !phone || !selectedProvider) {
+    alert('⚠️ সব তথ্য প্রয়োजন');
+    return;
+  }
+  
+  try {
+    const response = await fetch(`${API_URL}/deposit`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ amount, provider: selectedProvider, phone })
+    });
+    
+    const data = await response.json();
+    if (data.success) {
+      document.getElementById('tx-id').textContent = data.tx_id;
+      document.getElementById('tx-result').style.display = 'block';
+      document.getElementById('mobile-amount').value = '';
+      document.getElementById('user-phone').value = '';
+      
+      currentUser.balance = data.new_balance;
+      updateBalanceDisplay();
+      
+      setTimeout(() => {
+        alert('✅ জমা সফল!');
+        goToPage('home');
+      }, 2000);
+    } else {
+      alert('ত্रुटि: ' + data.message);
+    }
+  } catch (error) {
+    alert('ত্रुटि: ' + error.message);
+  }
+}
+
+// প্রদানকারী নির্বাচন করুন
+function selectProvider(provider) {
+  selectedProvider = provider;
+  document.getElementById('bkash-provider').style.borderColor = provider === 'bkash' ? 'var(--gold)' : '';
+  document.getElementById('nagad-provider').style.borderColor = provider === 'nagad' ? 'var(--gold)' : '';
+}
+
+// ক্লিপবোর্ডে কপি করুন
+function copyToClipboard(text) {
+  navigator.clipboard.writeText(text);
+  alert('📋 কপি হয়েছে!');
+}
+
+// অথ টগল করুন
+function toggleAuthMode() {
+  authMode = authMode === 'login' ? 'signup' : 'login';
+  document.getElementById('auth-title').textContent = authMode === 'login' ? 'লগইন করুন' : 'সাইন আপ করুন';
+  document.getElementById('auth-btn').textContent = authMode === 'login' ? 'লগইন করুন' : 'সাইন আপ করুন';
+  document.getElementById('name-input').style.display = authMode === 'signup' ? 'block' : 'none';
+}
+
+// অথ সাবমিট করুন
+async function handleAuthSubmit() {
+  const username = document.getElementById('username-input').value;
+  const password = document.getElementById('password-input').value;
+  const name = document.getElementById('name-input').value;
+  
+  if (!username || !password || (authMode === 'signup' && !name)) {
+    showAuthError('সব ফিল্ড পূরণ করুন');
+    return;
+  }
+  
+  try {
+    const endpoint = authMode === 'login' ? '/login' : '/signup';
+    const body = authMode === 'login' ? { username, password } : { username, password, name };
+    
+    const response = await fetch(`${API_URL}${endpoint}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify(body)
+    });
+    
+    const data = await response.json();
+    
+    if (data.success) {
+      currentUser = data.user;
+      document.getElementById('profile-name').textContent = currentUser.name;
+      updateBalanceDisplay();
+      
+      document.getElementById('auth-page').style.display = 'none';
+      document.getElementById('main-content').style.display = 'block';
+      renderOffers();
+      goToPage('home');
+    } else {
+      showAuthError(data.message);
+    }
+  } catch (error) {
+    showAuthError('ত্রুটि: ' + error.message);
+  }
+}
+
+// অথ ত্রুটি দেখান
+function showAuthError(message) {
+  const errorDiv = document.getElementById('auth-error');
+  errorDiv.textContent = message;
+  errorDiv.style.display = 'block';
+  setTimeout(() => { errorDiv.style.display = 'none'; }, 3000);
+}
+
+// লগআউট করুন
+async function handleLogout() {
+  try {
+    await fetch(`${API_URL}/logout`, { method: 'POST', credentials: 'include' });
+    currentUser = null;
+    document.getElementById('auth-page').style.display = 'flex';
+    document.getElementById('main-content').style.display = 'none';
+    document.getElementById('username-input').value = '';
+    document.getElementById('password-input').value = '';
+    document.getElementById('name-input').value = '';
+    authMode = 'login';
+    document.getElementById('auth-title').textContent = 'লগইন করুন';
+    document.getElementById('auth-btn').textContent = 'লগইন করুন';
+    document.getElementById('name-input').style.display = 'none';
+  } catch (error) {
+    alert('ত্রুটি: ' + error.message);
+  }
+}
+
+// প্রাথমিক লোড
+renderOffers();
+
+// লগইন পেজ দেখান
+function showLoginPage() {
+  document.getElementById('main-content').style.display = 'none';
+  document.getElementById('auth-page').style.display = 'flex';
+  authMode = 'login';
+  document.getElementById('auth-title').textContent = 'লগইন করুন';
+  document.getElementById('auth-btn').textContent = 'লগইন করুন';
+  document.getElementById('name-input').style.display = 'none';
+  document.getElementById('auth-error').style.display = 'none';
+  document.getElementById('username-input').value = '';
+  document.getElementById('password-input').value = '';
+}
+
+// গেস্ট মোডে ফিরে যান
+function goBackToGuest() {
+  document.getElementById('auth-page').style.display = 'none';
+  document.getElementById('main-content').style.display = 'block';
+  goToPage('home');
+}
+
+// নোটিফিকেশন দেখান
+function showNotification(message) {
+  const notif = document.createElement('div');
+  notif.style.cssText = 'position:fixed;top:80px;right:20px;background:linear-gradient(135deg,#7C3AED,#A855F7);color:#fff;padding:16px 20px;border-radius:8px;font-weight:600;animation:slideIn 0.3s ease-out;z-index:1000;max-width:300px;font-family:"Noto Sans Bengali",sans-serif';
+  notif.textContent = message;
+  document.body.appendChild(notif);
+  
+  setTimeout(() => notif.remove(), 4000);
+}
+</script>
+</body>
+</html>
